@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Collaborative Canvas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Room creation/joining modal -->
+  <div id="roomModal" class="modal">
+    <div class="modal-content">
+      <h2>Welcome to Collaborative Canvas</h2>
+      <div class="name-input">
+        <input type="text" id="userNameInput" placeholder="Enter your name" required>
+      </div>
+      <div class="room-buttons">
+        <button id="createRoomBtn">Create New Room</button>
+        <button id="joinRoomBtn">Join Existing Room</button>
+      </div>
+      <div id="joinRoomForm" style="display: none;">
+        <input type="text" id="roomIdInput" placeholder="Enter Room ID">
+        <button id="joinExistingRoom">Join Room</button>
+      </div>
+      <div id="roomInfo" style="display: none;">
+        <p>Your Room ID: <span id="currentRoomId"></span></p>
+        <p>Share this ID with others to let them join your room</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toolbar">
+    <input type="color" id="colorPicker" title="Brush Color" value="#000000">
+    <input type="range" id="brushSize" min="1" max="40" value="3" title="Brush Size">
+    <button id="eraser">Eraser</button>
+    <button id="undo">Undo</button>
+    <button id="redo">Redo</button>
+    <div id="roomDisplay">Room: <span id="toolbarRoomId"></span></div>
+    <button id="copyRoomBtn" title="Copy Room ID">Copy ID</button>
+  </div>
+
+  <div id="users"></div>
+
+  <!-- main drawing canvas -->
+  <canvas id="canvas"></canvas>
+  <!-- overlay canvas for cursors / live indicators -->
+  <canvas id="overlay"></canvas>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
